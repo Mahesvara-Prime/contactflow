@@ -2,13 +2,18 @@ import type { ProspectSearchRequest, ProspectSearchResponse } from '@contactflow
 
 function apiBase(): string {
   const fromEnv = import.meta.env.VITE_API_URL
+
   if (typeof fromEnv === 'string' && fromEnv.trim() !== '') {
     return fromEnv.replace(/\/$/, '')
   }
+
   if (import.meta.env.DEV) {
     return '/api'
   }
-  return 'http://localhost:3000'
+
+  throw new Error(
+    'VITE_API_URL est manquante. Configurez l’URL de l’API dans Vercel.',
+  )
 }
 
 const withCreds: RequestInit = { credentials: 'include' }
