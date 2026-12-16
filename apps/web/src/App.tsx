@@ -519,7 +519,7 @@ export default function App() {
                 Contact privé
               </h3>
               {(() => {
-                const rows: { key: string; node: JSX.Element }[] = []
+                const rows: { key: string; node: React.JSX.Element }[] = []
                 if (hasFieldValue(p.personalEmail))
                   rows.push({
                     key: 'pe',
@@ -555,7 +555,7 @@ export default function App() {
                     !/linkedin\.com/i.test(pr.url) &&
                     !/(twitter|x)\.com/i.test(pr.url),
                 )
-                const rows: { key: string; node: JSX.Element }[] = []
+                const rows: { key: string; node: React.JSX.Element }[] = []
                 if (hasFieldValue(p.linkedIn))
                   rows.push({
                     key: 'li',
